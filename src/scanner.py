@@ -189,9 +189,28 @@ if __name__ == "__main__":
             print(f"\n{C_RED}[!] Operação cancelada. Saindo...{C_RESET}")
             sys.exit(0)
     
-    # Se o usuário digitou argumentos (ex: -t 1.1.1.1), vai direto para o modo CLI
+    # Se o usuário digitou argumentos (ex: -t 1.1.1.1 ou -h), vai direto para o modo CLI
     else:
-        
+        parser = argparse.ArgumentParser(
+            prog="scanner.py",
+            description="🌐 PyPortScanner v1.0 - Scanner de rede TCP multithreaded (CLI & Interativo)",
+            epilog="""
+Exemplos de uso:
+  Modo Interativo (sem parametros):
+    python scanner.py
+
+  Scan rapido (portas 1 a 1024):
+    python scanner.py -t scanme.nmap.org
+
+  Scan customizado com 100 threads:
+    python scanner.py -t 192.168.1.1 -p 22-80 -w 100
+
+  Scan completo (todas as 65.535 portas):
+    python scanner.py -t meudominio.com.br --all
+            """,
+            formatter_class=argparse.RawTextHelpFormatter
+        )
+
         parser = argparse.ArgumentParser(description="PyPortScanner - Scanner de Redes")
         # required=False para permitir que o script rode sem argumentos no modo interativo
         parser.add_argument("-t", "--target", required=False, help="Endereço IP alvo (ex: 192.168.1.1)")
