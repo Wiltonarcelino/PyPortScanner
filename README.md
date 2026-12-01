@@ -6,6 +6,10 @@
 
 O **PyPortScanner** é um scanner de rede TCP rápido, assíncrono e híbrido desenvolvido inteiramente com a biblioteca padrão do Python (Zero-Dependencies). Projetado para analistas de segurança e administradores de sistemas, ele identifica portas abertas, serviços em execução e extrai banners de servidores (Banner Grabbing) operando através de um motor multithread eficiente.
 
+<div align="center">
+  <img src="assets/demo.jpg" alt="Demonstração do PyPortScanner no terminal" width="750">
+</div>
+
 ## 🚀 Funcionalidades (Features)
 
 *   **Modo Híbrido (CLI & Interativo):** Pode ser executado de forma totalmente silenciosa via argumentos de linha de comando (ideal para automação) ou através de um assistente interativo colorido no terminal.
